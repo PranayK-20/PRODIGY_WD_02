@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A premium, interactive stopwatch web application with lap tracking, start, pause, and reset functionality.">
+    <title>Chrono — Precision Stopwatch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <main class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <h1>Chrono</h1>
+            </div>
+            <p class="tagline">Precision Time Tracking</p>
+        </header>
+
+        <section class="stopwatch-card" id="stopwatch-card">
+            <!-- Circular progress ring -->
+            <div class="timer-ring-container">
+                <svg class="timer-ring" width="320" height="320" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid meet">
+                    <circle class="ring-bg" cx="160" cy="160" r="148" />
+                    <circle class="ring-progress" id="ring-progress" cx="160" cy="160" r="148" />
+                    <circle class="ring-glow" id="ring-glow" cx="160" cy="160" r="148" />
+                </svg>
+                <div class="timer-display">
+                    <div class="time-main">
+                        <span class="hours" id="hours">00</span>
+                        <span class="separator">:</span>
+                        <span class="minutes" id="minutes">00</span>
+                        <span class="separator">:</span>
+                        <span class="seconds" id="seconds">00</span>
+                    </div>
+                    <div class="time-ms" id="milliseconds">.00</div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <button class="btn btn-secondary" id="btn-reset" title="Reset" disabled>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="1 4 1 10 7 10"></polyline>
+                        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                    </svg>
+                </button>
+                <button class="btn btn-primary" id="btn-start" title="Start">
+                    <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="6 3 20 12 6 21 6 3"></polygon>
+                    </svg>
+                    <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+                        <rect x="5" y="3" width="5" height="18"></rect>
+                        <rect x="14" y="3" width="5" height="18"></rect>
+                    </svg>
+                </button>
+                <button class="btn btn-secondary" id="btn-lap" title="Lap" disabled>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                        <line x1="4" y1="22" x2="4" y2="15"></line>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Laps Section -->
+        <section class="laps-section" id="laps-section">
+            <div class="laps-header">
+                <h2>Lap Times</h2>
+                <span class="lap-count" id="lap-count">0 laps</span>
+            </div>
+            <div class="laps-list" id="laps-list">
+                <div class="laps-empty" id="laps-empty">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                        <line x1="4" y1="22" x2="4" y2="15"></line>
+                    </svg>
+                    <p>Press the flag button to record laps</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

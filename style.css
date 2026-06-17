@@ -1,0 +1,712 @@
+/* ========================================
+   Design Tokens
+   ======================================== */
+:root {
+    /* Colors */
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121a;
+    --bg-card: rgba(18, 18, 30, 0.7);
+    --bg-card-border: rgba(255, 255, 255, 0.06);
+
+    --text-primary: #f0f0f5;
+    --text-secondary: #8888a0;
+    --text-muted: #55556a;
+
+    --accent-primary: #6c5ce7;
+    --accent-secondary: #a29bfe;
+    --accent-glow: rgba(108, 92, 231, 0.35);
+
+    --success: #00cec9;
+    --success-glow: rgba(0, 206, 201, 0.3);
+    --danger: #ff6b6b;
+    --danger-glow: rgba(255, 107, 107, 0.3);
+    --warning: #feca57;
+
+    --lap-best: #00cec9;
+    --lap-worst: #ff6b6b;
+
+    /* Typography */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+
+    /* Spacing */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+    --space-3xl: 64px;
+
+    /* Borders */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+    --radius-full: 50%;
+
+    /* Transitions */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --duration-fast: 150ms;
+    --duration-normal: 300ms;
+    --duration-slow: 500ms;
+}
+
+/* ========================================
+   Reset & Base
+   ======================================== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--font-sans);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ========================================
+   Background Effects
+   ======================================== */
+.background-effects {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.4;
+    animation: orbFloat 20s ease-in-out infinite;
+}
+
+.orb-1 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--accent-primary), transparent 70%);
+    top: -150px;
+    right: -100px;
+    animation-delay: 0s;
+}
+
+.orb-2 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, #6c5ce7, transparent 70%);
+    bottom: -100px;
+    left: -100px;
+    animation-delay: -7s;
+}
+
+.orb-3 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, #00cec9, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: -14s;
+    opacity: 0.15;
+}
+
+@keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(30px, -40px) scale(1.05); }
+    50% { transform: translate(-20px, 20px) scale(0.95); }
+    75% { transform: translate(15px, 30px) scale(1.02); }
+}
+
+/* ========================================
+   App Layout
+   ======================================== */
+.app-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+    padding: var(--space-lg) var(--space-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xl);
+    padding-top: var(--space-2xl);
+}
+
+/* ========================================
+   Header
+   ======================================== */
+.app-header {
+    text-align: center;
+    animation: fadeInDown 0.8s var(--ease-out) both;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+}
+
+.logo-icon {
+    width: 28px;
+    height: 28px;
+    color: var(--accent-secondary);
+    animation: spin 10s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.logo h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--text-primary), var(--accent-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.02em;
+}
+
+.tagline {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: var(--space-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 500;
+}
+
+/* ========================================
+   Stopwatch Card
+   ======================================== */
+.stopwatch-card {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--bg-card-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-2xl) var(--space-lg);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xl);
+    animation: fadeInUp 0.8s var(--ease-out) 0.15s both;
+    position: relative;
+    overflow: hidden;
+}
+
+.stopwatch-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        180deg,
+        rgba(108, 92, 231, 0.03) 0%,
+        transparent 50%
+    );
+    pointer-events: none;
+}
+
+/* ========================================
+   Timer Ring
+   ======================================== */
+.timer-ring-container {
+    position: relative;
+    width: 320px;
+    height: 320px;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(108, 92, 231, 0.05) 0%, rgba(18, 18, 30, 0.6) 70%);
+    box-shadow: 
+        inset 0 0 30px rgba(108, 92, 231, 0.06),
+        0 0 40px rgba(108, 92, 231, 0.04);
+}
+
+.timer-ring {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    transform: rotate(-90deg);
+    overflow: visible;
+}
+
+.ring-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.12);
+    stroke-width: 4;
+}
+
+.ring-progress {
+    fill: none;
+    stroke: url(#ring-gradient);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 929.91;
+    stroke-dashoffset: 929.91;
+    transition: stroke-dashoffset 50ms linear;
+}
+
+.ring-glow {
+    fill: none;
+    stroke: var(--accent-primary);
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 929.91;
+    stroke-dashoffset: 929.91;
+    filter: blur(8px);
+    opacity: 0.4;
+    transition: stroke-dashoffset 50ms linear;
+}
+
+.timer-display {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    text-align: center;
+    user-select: none;
+    width: 100%;
+    padding: 0 20px;
+}
+
+.time-main {
+    font-family: var(--font-mono);
+    font-size: 2.4rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--text-primary);
+    white-space: nowrap;
+}
+
+.separator {
+    color: var(--text-muted);
+    animation: blink 1s ease-in-out infinite;
+    position: relative;
+    top: -2px;
+}
+
+.stopwatch-card.running .separator {
+    animation: none;
+    color: var(--accent-secondary);
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+.time-ms {
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--accent-secondary);
+    margin-top: var(--space-xs);
+    opacity: 0.7;
+}
+
+/* ========================================
+   Controls
+   ======================================== */
+.controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    transition: all var(--duration-normal) var(--ease-out);
+    position: relative;
+    outline: none;
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity var(--duration-fast);
+}
+
+.btn:active {
+    transform: scale(0.92);
+}
+
+/* Primary Button (Start/Pause) */
+.btn-primary {
+    width: 80px;
+    height: 80px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--accent-primary), #7c6cf0);
+    color: white;
+    box-shadow:
+        0 4px 20px var(--accent-glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.btn-primary svg {
+    width: 28px;
+    height: 28px;
+}
+
+.btn-primary:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 30px var(--accent-glow);
+}
+
+.btn-primary:active {
+    transform: scale(0.95);
+}
+
+.btn-primary.is-running {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+    box-shadow:
+        0 4px 20px var(--danger-glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.btn-primary.is-running:hover {
+    box-shadow: 0 6px 30px var(--danger-glow);
+}
+
+/* Secondary Buttons (Reset / Lap) */
+.btn-secondary {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+}
+
+.btn-secondary svg {
+    width: 20px;
+    height: 20px;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    transform: scale(1.08);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.btn-secondary:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ========================================
+   Laps Section
+   ======================================== */
+.laps-section {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--bg-card-border);
+    border-radius: var(--radius-xl);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    overflow: hidden;
+    animation: fadeInUp 0.8s var(--ease-out) 0.3s both;
+}
+
+.laps-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-lg);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.laps-header h2 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.lap-count {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.laps-list {
+    max-height: 320px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.1) transparent;
+}
+
+.laps-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.laps-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.laps-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+.laps-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-2xl) var(--space-lg);
+    gap: var(--space-md);
+    color: var(--text-muted);
+}
+
+.laps-empty svg {
+    width: 32px;
+    height: 32px;
+    opacity: 0.4;
+}
+
+.laps-empty p {
+    font-size: 0.8rem;
+    font-weight: 400;
+}
+
+/* Lap Item */
+.lap-item {
+    display: flex;
+    align-items: center;
+    padding: var(--space-md) var(--space-lg);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    transition: background var(--duration-fast);
+    animation: lapSlideIn 0.4s var(--ease-spring) both;
+}
+
+.lap-item:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.lap-item:last-child {
+    border-bottom: none;
+}
+
+.lap-number {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    width: 48px;
+    flex-shrink: 0;
+}
+
+.lap-split {
+    flex: 1;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.lap-delta {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    text-align: right;
+    min-width: 100px;
+}
+
+.lap-item.best .lap-number,
+.lap-item.best .lap-split {
+    color: var(--lap-best);
+}
+
+.lap-item.best .lap-delta {
+    color: var(--lap-best);
+    opacity: 0.8;
+}
+
+.lap-item.worst .lap-number,
+.lap-item.worst .lap-split {
+    color: var(--lap-worst);
+}
+
+.lap-item.worst .lap-delta {
+    color: var(--lap-worst);
+    opacity: 0.8;
+}
+
+.lap-badge {
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: var(--space-sm);
+    flex-shrink: 0;
+}
+
+.lap-item.best .lap-badge {
+    background: rgba(0, 206, 201, 0.15);
+    color: var(--lap-best);
+}
+
+.lap-item.worst .lap-badge {
+    background: rgba(255, 107, 107, 0.15);
+    color: var(--lap-worst);
+}
+
+@keyframes lapSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   Animations
+   ======================================== */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Pulse animation for running state */
+.stopwatch-card.running .timer-ring-container::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: var(--radius-full);
+    background: radial-gradient(circle, var(--accent-glow), transparent 70%);
+    animation: pulse 2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0; transform: scale(0.95); }
+    50% { opacity: 0.3; transform: scale(1); }
+}
+
+/* ========================================
+   SVG Gradient Definition (inline in HTML won't work for CSS ref, so we handle via JS)
+   ======================================== */
+
+/* ========================================
+   Responsive
+   ======================================== */
+@media (max-width: 480px) {
+    .app-container {
+        padding: var(--space-md) var(--space-sm);
+        padding-top: var(--space-lg);
+    }
+
+    .time-main {
+        font-size: 2.5rem;
+    }
+
+    .time-ms {
+        font-size: 1.2rem;
+    }
+
+    .timer-ring-container {
+        width: 280px;
+        height: 280px;
+        aspect-ratio: 1 / 1;
+    }
+
+    .timer-ring {
+        width: 280px;
+        height: 280px;
+    }
+
+    .stopwatch-card {
+        padding: var(--space-xl) var(--space-md);
+    }
+
+    .btn-primary {
+        width: 70px;
+        height: 70px;
+    }
+
+    .btn-secondary {
+        width: 48px;
+        height: 48px;
+    }
+}
+
+@media (max-width: 360px) {
+    .time-main {
+        font-size: 2rem;
+    }
+
+    .timer-ring-container {
+        width: 240px;
+        height: 240px;
+        aspect-ratio: 1 / 1;
+    }
+
+    .timer-ring {
+        width: 240px;
+        height: 240px;
+    }
+}
